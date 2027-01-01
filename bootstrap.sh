@@ -18,7 +18,7 @@ nix --experimental-features "nix-command flakes" run github:nix-community/disko/
 
 nixos-generate-config --root /mnt
 
-cp -f "$CONFIGURATIONS" "/etc/nixos/"
+cp -f "$CONFIGURATIONS" "/mnt/etc/nixos/"
 
 nixos-install
 
