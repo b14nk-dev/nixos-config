@@ -14,12 +14,12 @@ select device in ${devices[@]}; do
   break
 done
 
-# nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount "$DISKO"
-#
-# nixos-generate-config --root /mnt
-#
-# cp -f "$CONFIGURATIONS" "/etc/nixos/"
-#
-# nixos-install
-#
-# nixos-enter --root /mnt -c "passwd b14nk"
+nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount "$DISKO"
+
+nixos-generate-config --root /mnt
+
+cp -f "$CONFIGURATIONS" "/etc/nixos/"
+
+nixos-install
+
+nixos-enter --root /mnt -c "passwd b14nk"
