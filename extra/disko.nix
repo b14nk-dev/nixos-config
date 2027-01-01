@@ -1,9 +1,12 @@
+let
+  configs = import ../configs.nix;
+in
 {
   disko.devices = {
     disk = {
       main = {
         type = "disk";
-        device = "/dev/vda";
+        inherit (configs) device;
 
         content = {
           type = "gpt";
