@@ -1,12 +1,12 @@
 set -e
 
-source ./core.sh
-
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+CORE="$ROOT/core.sh"
 CONFIGS="$ROOT/configs.nix"
 DISKO="$ROOT/extra/disko.nix"
 CONFIGURATIONS="$ROOT/extra/configuration.nix"
 
+source "$CORE"
 mapfile -t devices < <(lsblk -dn -o NAME)
 
 info "Partitioning and Mounting storage"
