@@ -5,7 +5,7 @@
     "flakes"
   ];
 
-  time.timeZone = "${configs.timzone}";
+  time.timeZone = "${configs.timezone}";
 
   system.stateVersion = "${configs.stateVersion}";
 }

@@ -1,7 +1,7 @@
 {
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,7 +18,7 @@
       nixosConfigurations.${configs.hostname} = nixpkgs.lib.nixosSystem {
         system = "${configs.system}";
         specialArgs = { inherit inputs configs nixpkgs; };
-        moduels = [ ./nixos ];
+        modules = [ ./nixos ];
       };
     };
 }

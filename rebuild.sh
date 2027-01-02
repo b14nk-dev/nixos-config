@@ -6,7 +6,11 @@ CORE="$ROOT/core.sh"
 source "$CORE"
 
 if [[ -e /etc/nixos/hardware-configuration.nix ]]; then
-  sudo cp /etc/nix/hardware-configuration.nix "$ROOT/nixos"
+  sudo cp -f /etc/nixos/hardware-configuration.nix "$ROOT/nixos"
 else
   error "No hardware-configuration.nix file found"
 fi
+
+sudo nixos-rebuild switch --flake "$ROOT"
+
+rm -fr "$ROOT/nixos/hardware-configuration.nix"
