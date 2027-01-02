@@ -11,6 +11,6 @@ else
   error "No hardware-configuration.nix file found"
 fi
 
-sudo nixos-rebuild switch --flake "$ROOT"
+sudo nixos-rebuild switch --flake "path:$ROOT"
 
-rm -fr "$ROOT/nixos/hardware-configuration.nix"
+# rm -fr "$ROOT/nixos/hardware-configuration.nix"

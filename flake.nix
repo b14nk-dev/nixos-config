@@ -12,12 +12,20 @@
     { nixpkgs, ... }@inputs:
     let
       configs = import ./configs.nix;
+      theme = import ./theme.nix;
     in
     {
       inherit configs;
       nixosConfigurations.${configs.hostname} = nixpkgs.lib.nixosSystem {
         system = "${configs.system}";
-        specialArgs = { inherit inputs configs nixpkgs; };
+        specialArgs = {
+          inherit
+            inputs
+            configs
+            nixpkgs
+            theme
+            ;
+        };
         modules = [ ./nixos ];
       };
     };

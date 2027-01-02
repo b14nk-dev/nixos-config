@@ -8,6 +8,7 @@
     ./services.nix
     ./users.nix
     ./home-manager.nix
+    ./hyprland.nix
 
     ./hardware-configuration.nix
 

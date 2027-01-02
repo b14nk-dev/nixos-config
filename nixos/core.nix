@@ -8,4 +8,6 @@
   time.timeZone = "${configs.timezone}";
 
   system.stateVersion = "${configs.stateVersion}";
+
+  programs.dconf.enable = true;
 }
